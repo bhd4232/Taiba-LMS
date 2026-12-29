@@ -1,0 +1,21 @@
+# build output
+**/target/
+**/node_modules/
+
+# local databases and logs (hold user accounts and sessions)
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.log
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+**/config/production.yaml
+*.pem
+*.key
+
+# files uploaded through the admin panel
+**/uploads/
