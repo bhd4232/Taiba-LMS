@@ -1,0 +1,42 @@
+[
+ {
+  "field_id": 142,
+  "ar": "المجال المالي والإداري",
+  "en": "Finance and Administration"
+ },
+ {
+  "field_id": 143,
+  "ar": "المجال الهندسي",
+  "en": "Engineering"
+ },
+ {
+  "field_id": 144,
+  "ar": "مجال الحاسب الي",
+  "en": "Computing"
+ },
+ {
+  "field_id": 145,
+  "ar": "الاجتماعي وتطوير الذات",
+  "en": "Social Skills and Self-Development"
+ },
+ {
+  "field_id": 146,
+  "ar": "المجال القانوني",
+  "en": "Law"
+ },
+ {
+  "field_id": 147,
+  "ar": "السياحة والفندقة",
+  "en": "Tourism and Hospitality"
+ },
+ {
+  "field_id": 148,
+  "ar": "المجال الاعلامي",
+  "en": "Media"
+ },
+ {
+  "field_id": 149,
+  "ar": "البرامج التأهيلية",
+  "en": "Qualifying Programs"
+ }
+]
