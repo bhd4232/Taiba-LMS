@@ -1,0 +1,85 @@
+{% extends "public/base.html" %}
+
+{% block title %}حسابي · {{ site.name }}{% endblock title %}
+
+{% block robots %}<meta name="robots" content="noindex">{% endblock robots %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>أهلاً {{ name }}</h1>
+    <p>دوراتك ودبلوماتك وفواتيرك وشهاداتك في مكان واحد.</p>
+  </div>
+</section>
+<div class="wrap page-body">
+  <div class="account-bar">
+    <a class="more" href="/account/transcript">السجل الأكاديمي</a>
+    <form method="post" action="/logout"><button type="submit" class="link-button">خروج</button></form>
+  </div>
+
+  <h2>برامجي</h2>
+  {% for row in mine %}
+  <article class="box course-row">
+    <div>
+      <span class="tile-field">{{ row.kind_label }}</span>
+      <strong>{{ row.title }}</strong>
+      <span class="state{% if row.open %} on{% endif %}">{{ row.status_label }}</span>
+    </div>
+    {% if row.open %}
+    <div class="progress" role="img" aria-label="التقدم {{ row.progress }}%"><span style="width: {{ row.progress }}%"></span></div>
+    <p class="meta">
+      التقدم: {{ row.progress }}% · الدروس: {{ row.lesson_count }}
+      {% if row.attendance is number %} · الحضور: {{ row.attendance }}%{% endif %}
+      {% if row.grade %} · التقدير: {{ row.grade }}{% endif %}
+    </p>
+    <p class="actions">
+      <a class="button small" href="/learn/{{ row.id }}">ادخل إلى الدروس</a>
+      {% if row.certificate %}<a class="more" href="/certificate/{{ row.certificate }}">عرض الشهادة</a>{% endif %}
+    </p>
+    {% elif row.status_label %}
+    <p class="meta">تُفتح الدروس بعد تفعيل التسجيل من المعهد.</p>
+    {% endif %}
+  </article>
+  {% else %}
+  <p class="empty">لم تسجّل في أي برنامج بعد.</p>
+  {% endfor %}
+
+  {% if choices | length > 0 %}
+  <section class="box">
+    <h2>التسجيل في برنامج</h2>
+    <form class="form" method="post" action="/account/enroll">
+      <label>اختر دورة أو دبلوماً
+        <select name="item" required>
+          {% for choice in choices %}<option value="{{ choice.value }}">{{ choice.label }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="button" type="submit">أرسل طلب التسجيل</button>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if bills | length > 0 %}
+  <section class="box">
+    <h2>الفواتير</h2>
+    <div class="scroll">
+      <table class="rows">
+        <thead><tr><th>الرقم</th><th>البرنامج</th><th>المبلغ</th><th>الضريبة</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+        <tbody>
+          {% for bill in bills %}
+          <tr>
+            <td dir="ltr">{{ bill.number }}</td>
+            <td>{{ bill.title }}</td>
+            <td>{{ bill.amount }}</td>
+            <td>{{ bill.vat }}</td>
+            <td><b>{{ bill.total }}</b> ر.س</td>
+            <td>{% if bill.paid %}<span class="state on">مدفوعة {{ bill.paid_on }}</span>{% else %}<span class="state">غير مدفوعة</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">الدفع يتم في المعهد أو بالتحويل، ثم يسجّله الموظف.</p>
+  </section>
+  {% endif %}
+</div>
+{% endblock content %}

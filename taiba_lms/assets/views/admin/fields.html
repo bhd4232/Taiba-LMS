@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head"><h1>مجالات التدريب</h1></div>
+<div class="panel">
+  <table>
+    <thead><tr><th>المجال</th><th>الوصف</th><th></th></tr></thead>
+    <tbody>
+      {% for field in fields %}
+      <tr>
+        <td>{{ field.name_ar }}</td>
+        <td><span class="badge {% if field.described %}on{% endif %}">{% if field.described %}مكتوب{% else %}لم يُكتب{% endif %}</span></td>
+        <td><a class="btn" href="/admin/fields/{{ field.id }}">تعديل</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

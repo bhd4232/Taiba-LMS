@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head"><h1>المدربون</h1></div>
+<div class="panel scroll">
+  <table>
+    <thead><tr><th>المدرب</th><th>البرنامج</th><th>الموقع</th><th></th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.name }}</td>
+        <td>{{ row.title }}</td>
+        <td>{{ row.site_name }}</td>
+        <td>
+          <form method="post" action="/admin/teaching/{{ row.id }}/delete" onsubmit="return confirm('إلغاء التعيين؟')">
+            <button class="danger" type="submit">إلغاء التعيين</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">لم يُعيَّن أي مدرب بعد.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<form method="post" action="/admin/teaching" class="panel">
+  <h2>تعيين مدرب</h2>
+  <label>بريد المدرب<input type="email" name="email" dir="ltr" required></label>
+  <label>البرنامج
+    <select name="item" required>
+      {% for choice in choices %}<option value="{{ choice.value }}">{{ choice.label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>الموقع
+    <select name="site_id">
+      {% for site in sites %}<option value="{{ site.id }}">{{ site.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="primary" type="submit">تعيين</button>
+  <p class="hint">للمدرب حساب جديد: أنشئه من «المستخدمون» بدون أي صلاحية، ثم عيّنه هنا. يدخل من صفحة دخول اللوحة.</p>
+</form>
+{% endblock content %}

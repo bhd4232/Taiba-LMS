@@ -1,0 +1,72 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ heading }} · {{ site.name }}{% endblock title %}
+{% block description %}{% if intro %}{{ intro }}{% else %}{{ site.footer.about }}{% endif %}{% endblock description %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ heading }}</h1>
+    {% if intro %}<p class="prose">{{ intro }}</p>{% endif %}
+  </div>
+</section>
+<div class="wrap page-body">
+  {% if image %}<img class="page-image" src="{{ image }}" alt="">{% endif %}
+  {% for part in parts %}
+  <section class="box">
+    {% if part.heading %}<h2>{{ part.heading }}</h2>{% endif %}
+    <p class="prose">{{ part.text }}</p>
+  </section>
+  {% endfor %}
+
+  {% if layout == "cards" %}
+  <div class="grid">
+    {% for item in items %}
+    <article class="tile">
+      {% if item.image %}<a href="{{ item.image }}"><img class="thumb" src="{{ item.image }}" alt="" loading="lazy"></a>{% endif %}
+      <div class="tile-body">
+        {% if item.subtitle %}<span class="tile-field">{{ item.subtitle }}</span>{% endif %}
+        <strong>{{ item.title }}</strong>
+        {% if item.number %}<span class="tile-note">{{ number_label }}: {{ item.number }}</span>{% endif %}
+        {% if item.text %}<p class="prose">{{ item.text }}</p>{% endif %}
+        {% if item.phone %}<a href="tel:{{ item.phone }}" dir="ltr">{{ item.phone }}</a>{% endif %}
+        {% if item.link %}<a class="more" href="{{ item.link }}" rel="noopener" target="_blank">{{ link_label }}</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% elif layout == "questions" %}
+  {% for item in items %}
+  <details class="module">
+    <summary>{{ item.title }}</summary>
+    <div class="answer">
+      {% if item.text %}<p class="prose">{{ item.text }}</p>{% endif %}
+      {% if item.link %}<a class="more" href="{{ item.link }}" rel="noopener" target="_blank">{{ link_label }}</a>{% endif %}
+    </div>
+  </details>
+  {% endfor %}
+  {% endif %}
+  {% if empty %}<p class="empty">{{ empty }}</p>{% endif %}
+
+  {% if contact %}
+  <div class="contact-grid">
+    <section class="box">
+      <ul class="contact-list">
+        {% for item in site.footer.contacts %}
+        <li>{% if item.url %}<a href="{{ item.url }}" dir="ltr">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <form class="box form" method="post" action="{{ contact.action }}">
+      <label>{{ contact.name }}<input type="text" name="name" autocomplete="name" required minlength="3" maxlength="120"></label>
+      <label>{{ contact.phone }}<input type="tel" name="phone" autocomplete="tel" dir="ltr" required maxlength="30"></label>
+      <label>{{ contact.email }}<input type="email" name="email" autocomplete="email" dir="ltr" maxlength="200"></label>
+      <label>{{ contact.message }}<textarea name="message" rows="4" maxlength="2000"></textarea></label>
+      <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="consent" required> {{ contact.consent }}</label>
+      <button class="button" type="submit">{{ contact.send }}</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock content %}

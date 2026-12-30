@@ -1,0 +1,23 @@
+[Unit]
+Description=Taiba LMS
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=taiba
+Group=taiba
+# config/, assets/ and uploads/ are read from here.
+WorkingDirectory=/srv/taiba-lms
+EnvironmentFile=/etc/taiba-lms.env
+ExecStart=/srv/taiba-lms/taiba_lms-cli start
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/taiba-lms/uploads
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>الصور</h1>
+</div>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/admin/images" enctype="multipart/form-data" class="panel">
+  <div class="cols">
+    <label>اسم الصورة
+      <input type="text" name="title" dir="auto" maxlength="120">
+    </label>
+    <label>الملف (JPG أو PNG أو WEBP، حتى 5 ميجابايت)
+      <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required>
+    </label>
+  </div>
+  <button class="primary" type="submit">رفع الصورة</button>
+</form>
+<div class="gallery">
+  {% for image in images %}
+  <figure class="panel">
+    <img src="{{ image.url }}" alt="{{ image.title }}" loading="lazy">
+    <figcaption>{{ image.title }} <span class="badge">{{ image.kilobytes }} KB</span></figcaption>
+    {% if can_delete %}
+    <form method="post" action="/admin/images/{{ image.id }}/delete">
+      <button class="danger" type="submit">حذف</button>
+    </form>
+    {% endif %}
+  </figure>
+  {% else %}
+  <p>لا توجد صور بعد.</p>
+  {% endfor %}
+</div>
+{% endblock content %}

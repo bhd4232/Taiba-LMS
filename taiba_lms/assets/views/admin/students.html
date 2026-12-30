@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head"><h1>الطلاب</h1></div>
+<div class="panel scroll">
+  <table>
+    <thead><tr><th>الاسم</th><th>البريد</th><th>الجوال</th><th>الموقع</th><th>التسجيلات</th><th></th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.name }}</td>
+        <td dir="ltr">{{ row.email }}</td>
+        <td dir="ltr">{{ row.phone }}</td>
+        <td>{{ row.site_name }}</td>
+        <td>{{ row.total }}{% if row.pending > 0 %} <span class="badge on">{{ row.pending }} بانتظار التفعيل</span>{% endif %}</td>
+        <td><a class="btn" href="/admin/students/{{ row.id }}">فتح</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">لا يوجد طلاب بعد. يسجّل الطالب نفسه من صفحة دخول الطلاب في الموقع.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

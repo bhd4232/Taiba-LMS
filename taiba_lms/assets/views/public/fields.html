@@ -1,0 +1,26 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ heading }} · {{ site.name }}{% endblock title %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ heading }}</h1>
+    <p>{{ lead }}</p>
+  </div>
+</section>
+<div class="wrap page-body">
+  <div class="grid">
+    {% for field in fields %}
+    <a class="tile" href="{{ field.url }}">
+      {% if field.image %}<img class="thumb" src="{{ field.image }}" alt="" loading="lazy">{% else %}<span class="thumb tone-{{ field.tone }}"></span>{% endif %}
+      <span class="tile-body">
+        <strong>{{ field.name }}</strong>
+        {% if field.description %}<span class="tile-text">{{ field.description }}</span>{% endif %}
+        <span class="tile-foot"><span>{{ count_label }}: {{ field.count }}</span><em>{{ page.details_label }}</em></span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

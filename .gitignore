@@ -19,3 +19,9 @@
 
 # files uploaded through the admin panel
 **/uploads/
+
+# local backups (database copies)
+backups/
+
+# production config reads everything from environment variables, so it is kept
+!taiba_lms/config/production.yaml

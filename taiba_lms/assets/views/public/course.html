@@ -1,0 +1,65 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ course.title }} - {{ site.name }}{% endblock title %}
+{% block description %}{{ course.intro | truncate(length=160) }}{% endblock description %}
+
+{% block content %}
+<div class="wrap">
+  <nav class="crumbs">
+    <a href="{% if page.locale == "en" %}/en/courses{% else %}/courses{% endif %}">{{ page.courses_label }}</a><span>/</span>
+    <span>{{ course.field_name }}</span><span>/</span>
+    <strong>{{ course.title }}</strong>
+  </nav>
+
+  {# Head, card, body: this order is what a phone shows. #}
+  <article class="course-layout">
+    <div class="course-head">
+      <span class="badge">{{ course.field_name }}</span>
+      <h1>{{ course.title }}</h1>
+      <p class="intro">{{ course.intro }}</p>
+    </div>
+
+    <aside class="card">
+      <span class="thumb tone-{{ course.tone }}" aria-hidden="true"></span>
+      <div class="card-body">
+        <ul class="facts">
+          {% for fact in course.facts %}
+          <li><span>{{ fact.label }}</span><strong>{{ fact.value }}</strong></li>
+          {% endfor %}
+        </ul>
+        {% if course.register_url %}
+        <a class="button" href="{{ course.register_url }}">{{ page.register_label }}</a>
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="course-body">
+      {% if course.objectives %}
+      <section class="box">
+        <h2>{{ page.objectives_label }}</h2>
+        <ul class="checks">
+          {% for item in course.objectives %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if course.modules %}
+      <section>
+        <div class="section-head">
+          <h2>{{ page.modules_label }}</h2>
+          <span>{{ page.module_count_label }}: {{ course.modules | length }}</span>
+        </div>
+        {% for module in course.modules %}
+        <details class="module" {% if loop.first %}open{% endif %}>
+          <summary>{{ module.title }}</summary>
+          {% if module.lines %}
+          <ul>{% for line in module.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+          {% endif %}
+        </details>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </div>
+  </article>
+</div>
+{% endblock content %}

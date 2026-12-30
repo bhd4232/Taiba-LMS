@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>أهلاً {{ user_name }}</h1>
+  <a class="btn primary" href="/admin/courses/new">دورة جديدة</a>
+</div>
+
+<div class="stat-grid">
+  {% for stat in stats %}
+  <a class="panel stat" href="{{ stat.url }}"><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></a>
+  {% endfor %}
+</div>
+
+{% if applications | length > 0 %}
+<div class="panel">
+  <h2>طلبات تنتظر التواصل</h2>
+  <table>
+    <tbody>
+      {% for row in applications %}
+      <tr><td>{{ row.date }}</td><td>{{ row.who }}</td><td dir="ltr">{{ row.action }}</td><td>{% if row.title %}{{ row.title }}{% else %}طلب عام{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a class="btn" href="/admin/applications">كل الطلبات</a>
+</div>
+{% endif %}
+
+{% for site in missing %}
+<div class="panel">
+  <h2>صفحات لم تُكتب بعد: {{ site.site_name }}</h2>
+  <p class="hint">لا تظهر الصفحة في قائمة الموقع حتى يكون فيها محتوى.</p>
+  <div class="todo">
+    {% for page in site.pages %}<a class="btn" href="{{ page.url }}">{{ page.title }}</a>{% endfor %}
+  </div>
+</div>
+{% endfor %}
+
+<div class="panel">
+  <h2>آخر التغييرات</h2>
+  <table>
+    <tbody>
+      {% for row in activity %}
+      <tr><td>{{ row.date }}</td><td>{{ row.who }}</td><td>{{ row.action }} {{ row.subject }}</td><td>{{ row.title }}</td></tr>
+      {% else %}
+      <tr><td>لا توجد تغييرات بعد.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

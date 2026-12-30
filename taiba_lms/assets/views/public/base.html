@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="{{ page.locale }}" dir="{{ page.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.name }}{% endblock title %}</title>
+  {% block robots %}{% endblock robots %}
+  <meta name="description" content="{% block description %}{{ site.footer.about }}{% endblock description %}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/public.css">
+</head>
+<body class="theme-{{ site.theme }}">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ page.home_url }}">
+        {% if site.logo %}<img src="{{ site.logo }}" alt="{{ site.name }}">{% else %}{{ site.name }}{% endif %}
+      </a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-button"><span class="bars" aria-hidden="true"></span><span class="sr-only">{{ page.menu_label }}</span></label>
+      <nav class="site-nav">
+        {% for link in site.nav %}
+        {% if link.children | length > 0 %}
+        <div class="nav-group">
+          <span tabindex="0"{% if link.active %} aria-current="page"{% endif %}>{{ link.label }} ▾</span>
+          <ul>{% for child in link.children %}<li><a href="{{ child.url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.label }}</a></li>{% endfor %}</ul>
+        </div>
+        {% else %}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% endif %}
+        {% endfor %}
+        {% if page.other_url %}<a class="lang" href="{{ page.other_url }}">{{ page.other_label }}</a>{% endif %}
+      </nav>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <section>
+        {% if site.footer_logo %}<img src="{{ site.footer_logo }}" alt="{{ site.name }}">{% else %}<strong>{{ site.name }}</strong>{% endif %}
+        {% if site.footer.about %}<p>{{ site.footer.about }}</p>{% endif %}
+      </section>
+      <section>
+        <h2>{{ page.links_label }}</h2>
+        <ul>{% for link in site.footer.links %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}</ul>
+      </section>
+      {% if site.footer.policies | length > 0 %}
+      <section>
+        <h2>{{ page.policies_label }}</h2>
+        <ul>{% for link in site.footer.policies %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+      {% if site.footer.contacts | length > 0 %}
+      <section>
+        <h2>{{ page.contact_label }}</h2>
+        <ul>
+          {% for item in site.footer.contacts %}
+          <li>{% if item.url %}<a href="{{ item.url }}" dir="ltr">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if site.footer.social | length > 0 %}
+      <section>
+        <h2>{{ page.follow_label }}</h2>
+        <ul class="social">{% for item in site.footer.social %}<li><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.label }}</a></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+    </div>
+    <div class="wrap footer-bottom">© {{ site.footer.year }} {{ site.name }}</div>
+  </footer>
+</body>
+</html>

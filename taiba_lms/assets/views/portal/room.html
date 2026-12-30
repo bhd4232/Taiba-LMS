@@ -1,0 +1,44 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ title }} · {{ site.name }}{% endblock title %}
+
+{% block robots %}<meta name="robots" content="noindex">{% endblock robots %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    <p><a href="/account">← حسابي</a></p>
+  </div>
+</section>
+<div class="wrap page-body">
+  <section class="box">
+    <h2>الدروس</h2>
+    <ol class="steps">
+      {% for lesson in lessons %}
+      <li{% if lesson.done %} class="done-step"{% endif %}>
+        <a href="/learn/{{ enrollment_id }}/lessons/{{ lesson.id }}">{{ lesson.title }}</a>
+        {% if lesson.done %}<span class="state on">مكتمل</span>{% endif %}
+      </li>
+      {% else %}
+      <li>لم تُضف دروس بعد.</li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% if tasks | length > 0 %}
+  <section class="box">
+    <h2>الاختبارات والواجبات</h2>
+    <ol class="steps">
+      {% for task in tasks %}
+      <li>
+        <a href="/learn/{{ enrollment_id }}/tasks/{{ task.id }}">{{ task.title }}</a>
+        <span class="state">{% if task.is_quiz %}اختبار{% else %}واجب{% endif %}</span>
+        {% if task.result %}<span class="state on">{{ task.result }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</div>
+{% endblock content %}

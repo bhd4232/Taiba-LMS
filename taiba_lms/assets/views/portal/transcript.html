@@ -1,0 +1,39 @@
+{% extends "public/base.html" %}
+
+{% block title %}السجل الأكاديمي · {{ site.name }}{% endblock title %}
+
+{% block robots %}<meta name="robots" content="noindex">{% endblock robots %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>السجل الأكاديمي</h1>
+    <p>{{ name }} · {{ today }}</p>
+  </div>
+</section>
+<div class="wrap page-body">
+  <section class="box">
+    <div class="scroll">
+      <table class="rows">
+        <thead><tr><th>البرنامج</th><th>النوع</th><th>الحالة</th><th>الحضور</th><th>التقدير</th><th>رمز الشهادة</th></tr></thead>
+        <tbody>
+          {% for row in mine %}
+          <tr>
+            <td>{{ row.title }}</td>
+            <td>{{ row.kind_label }}</td>
+            <td>{{ row.status_label }}</td>
+            <td>{% if row.attendance is number %}{{ row.attendance }}%{% else %}—{% endif %}</td>
+            <td>{% if row.grade %}{{ row.grade }}{% else %}—{% endif %}</td>
+            <td dir="ltr">{% if row.certificate %}{{ row.certificate }}{% else %}—{% endif %}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6">لا توجد برامج مفعّلة بعد.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">للطباعة استخدم أمر الطباعة في المتصفح.</p>
+  </section>
+  <p><a class="more" href="/account">← حسابي</a></p>
+</div>
+{% endblock content %}

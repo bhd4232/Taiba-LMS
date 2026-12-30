@@ -1,0 +1,40 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ page.courses_label }} · {{ site.name }}{% endblock title %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ page.courses_label }}</h1>
+    <p>{{ page.hero_text }}</p>
+    {% if courses %}
+    <p>{{ page.course_count_label }}: {{ course_count }} · {{ page.field_count_label }}: {{ field_count }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="wrap" id="courses">
+  {% if courses %}
+  <nav class="tabs">
+    {% for tab in tabs %}
+    <a href="{{ tab.url }}" {% if tab.active %}aria-current="true"{% endif %}>{{ tab.label }}</a>
+    {% endfor %}
+  </nav>
+  <div class="grid">
+    {% for course in courses %}
+    <a class="tile" href="{{ course.url }}">
+      <span class="thumb tone-{{ course.tone }}" aria-hidden="true"></span>
+      <span class="tile-body">
+        <span class="tile-field">{{ course.field_name }}</span>
+        <strong>{{ course.title }}</strong>
+        <span class="tags">{% for mode in course.modes %}<span>{{ mode }}</span>{% endfor %}</span>
+        <span class="tile-foot"><b>{{ course.duration }}</b><em>{{ page.details_label }}</em></span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">{{ page.empty_label }}</p>
+  {% endif %}
+</div>
+{% endblock content %}

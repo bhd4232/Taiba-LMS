@@ -1,0 +1,31 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ heading }} · {{ site.name }}{% endblock title %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ heading }}</h1>
+    <p>{{ lead }}</p>
+  </div>
+</section>
+<div class="wrap">
+  {% if diplomas | length > 0 %}
+  <div class="grid">
+    {% for diploma in diplomas %}
+    <a class="tile" href="{{ diploma.url }}">
+      {% if diploma.image %}<img class="thumb" src="{{ diploma.image }}" alt="" loading="lazy">{% else %}<span class="thumb tone-{{ diploma.tone }}"></span>{% endif %}
+      <span class="tile-body">
+        {% if diploma.note %}<span class="tile-note">{{ diploma.note }}</span>{% endif %}
+        <strong>{{ diploma.title }}</strong>
+        <span class="tile-text">{{ diploma.summary }}</span>
+        <span class="tile-foot"><span></span><em>{{ page.details_label }}</em></span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">{{ empty }}</p>
+  {% endif %}
+</div>
+{% endblock content %}

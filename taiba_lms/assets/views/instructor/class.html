@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }}{% endblock title %}
+
+{% block bar %}
+<header class="bar">
+  <nav><a href="/instructor">صفوفي</a></nav>
+  <form method="post" action="/admin/logout">
+    <span>{{ user_name }}</span>
+    <button type="submit">خروج</button>
+  </form>
+</header>
+{% endblock bar %}
+
+{% block content %}
+<div class="head">
+  <h1>{{ title }}</h1>
+  <a class="btn" href="/instructor">رجوع</a>
+</div>
+
+<section class="panel">
+  <h2>الحضور</h2>
+  <form method="get" action="/instructor/{{ id }}" class="row-actions">
+    <input type="date" name="day" value="{{ day }}" required>
+    <button type="submit">عرض اليوم</button>
+  </form>
+  <form method="post" action="/instructor/{{ id }}/attendance">
+    <input type="hidden" name="day" value="{{ day }}">
+    <table>
+      <thead><tr><th>الطالب</th><th>حاضر يوم {{ day }}</th><th>نسبة الحضور</th></tr></thead>
+      <tbody>
+        {% for member in members %}
+        <tr>
+          <td>{{ member.name }}</td>
+          <td><input type="checkbox" name="present_{{ member.enrollment_id }}"{% if member.present %} checked{% endif %}></td>
+          <td>{% if member.attendance is number %}{{ member.attendance }}%{% else %}—{% endif %}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">لا يوجد طلاب مفعّلون.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p><button class="primary" type="submit">حفظ الحضور</button></p>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>واجبات بانتظار التصحيح</h2>
+  {% for work in waiting %}
+  <form method="post" action="/instructor/{{ id }}/grade/{{ work.id }}" class="work">
+    <p><b>{{ work.name }}</b> · {{ work.task }}</p>
+    <p class="message">{{ work.answer }}</p>
+    <div class="cols">
+      <label>الدرجة من 100<input type="number" name="score" min="0" max="100" required></label>
+      <label>ملاحظة للطالب<input type="text" name="feedback" maxlength="2000"></label>
+    </div>
+    <button type="submit">حفظ الدرجة</button>
+  </form>
+  {% else %}
+  <p>لا شيء بانتظار التصحيح.</p>
+  {% endfor %}
+</section>
+{% endblock content %}

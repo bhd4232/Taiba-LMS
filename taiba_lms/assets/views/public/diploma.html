@@ -1,0 +1,62 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ diploma.title }} · {{ site.name }}{% endblock title %}
+{% block description %}{{ diploma.summary | truncate(length=160) }}{% endblock description %}
+
+{% block content %}
+<div class="wrap">
+  <nav class="crumbs">
+    <a href="{{ diploma.list_url }}">{{ diploma.list_label }}</a>
+    <span aria-hidden="true">/</span>
+    <strong>{{ diploma.title }}</strong>
+  </nav>
+  <article class="course-layout">
+    {# Head, card, body: this order is what a phone shows. #}
+    <header class="course-head">
+      <span class="badge">{{ diploma.badge }}</span>
+      <h1>{{ diploma.title }}</h1>
+      <p class="intro">{{ diploma.summary }}</p>
+    </header>
+    <aside class="card">
+      {% if diploma.image %}<img class="thumb" src="{{ diploma.image }}" alt="">{% else %}<div class="thumb tone-{{ diploma.tone }}"></div>{% endif %}
+      <div class="card-body">
+        {% if diploma.facts | length > 0 %}
+        <ul class="facts">
+          {% for fact in diploma.facts %}
+          <li><span>{{ fact.label }}</span><strong>{{ fact.value }}</strong></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if diploma.note %}<p class="note">{{ diploma.note }}</p>{% endif %}
+        {% if diploma.apply_url %}<a class="button" href="{{ diploma.apply_url }}">{{ diploma.apply_label }}</a>{% endif %}
+      </div>
+    </aside>
+    <div class="course-body">
+      {% for part in diploma.parts %}
+      <section class="box">
+        <h2>{{ part.heading }}</h2>
+        <p class="prose">{{ part.text }}</p>
+      </section>
+      {% endfor %}
+      {% if diploma.semesters | length > 0 %}
+      <section>
+        <div class="section-head">
+          <h2>{{ diploma.semesters_label }}</h2>
+          <span>{{ diploma.semesters | length }}</span>
+        </div>
+        {% for semester in diploma.semesters %}
+        <details class="module" {% if loop.first %}open{% endif %}>
+          <summary>{{ semester.title }}</summary>
+          <ul>
+            {% for line in semester.lines %}
+            <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </div>
+  </article>
+</div>
+{% endblock content %}

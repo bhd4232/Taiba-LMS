@@ -1,0 +1,34 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ title }} · {{ site.name }}{% endblock title %}
+
+{% block robots %}<meta name="robots" content="noindex">{% endblock robots %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    <p><a href="/learn/{{ enrollment_id }}">← {{ course_title }}</a></p>
+  </div>
+</section>
+<div class="wrap page-body">
+  {% if player %}
+  <div class="player">
+    <iframe src="{{ player }}" title="{{ title }}" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  {% elif link %}
+  <p><a class="more" href="{{ link }}" rel="noopener noreferrer" target="_blank">افتح الفيديو</a></p>
+  {% endif %}
+  {% if body %}
+  <section class="box"><p class="prose">{{ body }}</p></section>
+  {% endif %}
+  <div class="account-bar">
+    {% if done %}
+    <span class="state on">أكملت هذا الدرس</span>
+    {% else %}
+    <form method="post" action="/learn/{{ enrollment_id }}/lessons/{{ id }}"><button class="button small" type="submit">أكملت الدرس</button></form>
+    {% endif %}
+    {% if next %}<a class="more" href="/learn/{{ enrollment_id }}/lessons/{{ next }}">الدرس التالي ←</a>{% endif %}
+  </div>
+</div>
+{% endblock content %}

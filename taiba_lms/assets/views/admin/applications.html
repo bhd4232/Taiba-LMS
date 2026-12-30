@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>طلبات التسجيل</h1>
+  <a class="btn" href="/admin/applications/export">تنزيل CSV</a>
+</div>
+<form class="panel filter" method="get" action="/admin/applications">
+  <label>الحالة
+    <select name="status">
+      <option value="">الكل</option>
+      {% for option in filters %}
+      <option value="{{ option.key }}" {% if option.selected %}selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">عرض</button>
+</form>
+{% for row in rows %}
+<div class="panel application">
+  <div class="head">
+    <h2>{{ row.name }}</h2>
+    <span class="badge">{{ row.date }} · {{ row.site_name }}</span>
+  </div>
+  <p><strong>{% if row.item_title %}{{ row.item_title }}{% else %}طلب عام{% endif %}</strong></p>
+  <p><a href="tel:{{ row.phone }}" dir="ltr">{{ row.phone }}</a>
+    {% if row.email %} · <a href="mailto:{{ row.email }}" dir="ltr">{{ row.email }}</a>{% endif %}
+    {% if row.city %} · {{ row.city }}{% endif %}</p>
+  {% if row.message %}<p class="message">{{ row.message }}</p>{% endif %}
+  <form class="status" method="post" action="/admin/applications/{{ row.id }}/status">
+    <select name="status" aria-label="الحالة">
+      {% for option in row.statuses %}
+      <option value="{{ option.key }}" {% if option.selected %}selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">حفظ الحالة</button>
+  </form>
+</div>
+{% else %}
+<div class="panel">لا توجد طلبات.</div>
+{% endfor %}
+{% endblock content %}

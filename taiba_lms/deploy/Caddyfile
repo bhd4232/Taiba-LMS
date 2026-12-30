@@ -1,0 +1,12 @@
+# Caddy gets and renews the HTTPS certificates by itself. Replace the two
+# domains with the real ones; they must match the domains given to
+# `site:create`.
+
+MAIN_DOMAIN, SECOND_DOMAIN {
+	encode zstd gzip
+	request_body {
+		max_size 10MB
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:5150
+}

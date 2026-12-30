@@ -1,0 +1,34 @@
+{% extends "public/base.html" %}
+
+{% block title %}{% if registering %}حساب طالب جديد{% else %}دخول الطلاب{% endif %} · {{ site.name }}{% endblock title %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{% if registering %}حساب طالب جديد{% else %}دخول الطلاب{% endif %}</h1>
+    <p>{% if registering %}أنشئ حسابك لمتابعة دوراتك ودروسك وشهاداتك.{% else %}ادخل لمتابعة دوراتك ودروسك وشهاداتك.{% endif %}</p>
+  </div>
+</section>
+<div class="wrap narrow">
+  <form class="box form" method="post" action="{% if registering %}/register{% else %}/login{% endif %}">
+    {% if error %}<p class="note" role="alert">{{ error }}</p>{% endif %}
+    {% if registering %}
+    <label>الاسم الكامل<input type="text" name="name" value="{{ form.name }}" autocomplete="name" required minlength="3" maxlength="120"></label>
+    <label>رقم الجوال<input type="tel" name="phone" value="{{ form.phone }}" autocomplete="tel" dir="ltr" required maxlength="30"></label>
+    {% endif %}
+    <label>البريد الإلكتروني<input type="email" name="email" value="{{ form.email }}" autocomplete="email" dir="ltr" required maxlength="200"></label>
+    <label>كلمة المرور{% if registering %} (8 أحرف على الأقل){% endif %}
+      <input type="password" name="password" autocomplete="{% if registering %}new-password{% else %}current-password{% endif %}" dir="ltr" required{% if registering %} minlength="8"{% endif %}>
+    </label>
+    {% if registering %}
+    <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="consent" required{% if form.consent %} checked{% endif %}> أوافق على حفظ بياناتي لمتابعة دراستي</label>
+    {% endif %}
+    <button class="button" type="submit">{% if registering %}إنشاء الحساب{% else %}دخول{% endif %}</button>
+    <p class="switch">
+      {% if registering %}لديك حساب؟ <a class="more" href="/login">سجّل الدخول</a>
+      {% else %}ليس لديك حساب؟ <a class="more" href="/register">أنشئ حساباً</a>{% endif %}
+    </p>
+  </form>
+</div>
+{% endblock content %}

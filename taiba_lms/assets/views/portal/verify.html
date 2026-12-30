@@ -1,0 +1,37 @@
+{% extends "public/base.html" %}
+
+{% block title %}التحقق من الشهادة · {{ site.name }}{% endblock title %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>التحقق من الشهادة</h1>
+    <p>أدخل رمز الشهادة المطبوع عليها.</p>
+  </div>
+</section>
+<div class="wrap narrow">
+  <form class="box form" method="get" action="/verify">
+    <label>رمز الشهادة<input type="text" name="code" value="{{ code }}" dir="ltr" required maxlength="20" autocomplete="off"></label>
+    <button class="button" type="submit">تحقّق</button>
+  </form>
+  {% if searched %}
+  {% if proof %}
+  <div class="box" role="status">
+    {% if proof.revoked %}
+    <p class="note">هذه الشهادة ملغاة.</p>
+    {% else %}
+    <h2><span class="state on">شهادة صحيحة</span></h2>
+    {% endif %}
+    <ul class="facts">
+      <li><span>الاسم</span><b>{{ proof.student_name }}</b></li>
+      <li><span>البرنامج</span><b>{{ proof.item_title }}</b></li>
+      <li><span>تاريخ الإصدار</span><b>{{ proof.issued_on }}</b></li>
+      <li><span>الرمز</span><b dir="ltr">{{ proof.code }}</b></li>
+    </ul>
+  </div>
+  {% else %}
+  <p class="note" role="status">لا توجد شهادة بهذا الرمز.</p>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock content %}

@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>الدبلومات</h1>
+  <a class="btn primary" href="/admin/diplomas/new">دبلوم جديد</a>
+</div>
+<div class="panel">
+  <table>
+    <thead>
+      <tr><th>الاسم</th><th>الاعتماد</th><th>النشر</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for diploma in diplomas %}
+      <tr>
+        <td>{{ diploma.title }}{% if diploma.featured %} <span class="badge on">مميز</span>{% endif %}</td>
+        <td>{% if diploma.accredited %}معتمد{% else %}<span class="badge">لم يُعتمد بعد</span>{% endif %}</td>
+        <td>
+          {% for status in diploma.statuses %}
+          <span class="badge {% if status.published %}on{% endif %}">{{ status.site_name }}</span>
+          {% endfor %}
+        </td>
+        <td>{% if diploma.can_edit %}<a class="btn" href="/admin/diplomas/{{ diploma.id }}/edit">تعديل</a>{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">لا توجد دبلومات بعد.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

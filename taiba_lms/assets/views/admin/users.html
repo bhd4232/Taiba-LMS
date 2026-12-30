@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>المستخدمون</h1>
+  <a class="btn primary" href="/admin/users/new">مستخدم جديد</a>
+</div>
+<div class="panel">
+  <table>
+    <thead><tr><th>الاسم</th><th>البريد</th><th>الصلاحيات</th><th></th></tr></thead>
+    <tbody>
+      {% for person in users %}
+      <tr>
+        <td>{{ person.name }}</td>
+        <td dir="ltr">{{ person.email }}</td>
+        <td>{% for role in person.roles %}<span class="badge on">{{ role }}</span> {% else %}<span class="badge">بدون صلاحية</span>{% endfor %}</td>
+        <td><a class="btn" href="/admin/users/{{ person.id }}">تعديل</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="hint">المدير ينشر ويحذف ويعدّل الصفحات. المحرر يكتب الدورات والدبلومات فقط. عند مغادرة موظف أزل صلاحياته من صفحته.</p>
+{% endblock content %}

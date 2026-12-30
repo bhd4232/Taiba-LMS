@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>{{ title }}</h1>
+  <a class="btn" href="/admin/learning">رجوع</a>
+</div>
+
+<h2>الدروس</h2>
+{% for lesson in lessons %}
+<details class="panel">
+  <summary><b>{{ lesson.position }}. {{ lesson.title_ar }}</b></summary>
+  <form method="post" action="/admin/lessons/{{ lesson.id }}">
+    <div class="cols">
+      <label>الترتيب<input type="number" name="position" value="{{ lesson.position }}" min="0"></label>
+      <label>العنوان بالعربية<input type="text" name="title_ar" value="{{ lesson.title_ar }}" required maxlength="200"></label>
+      <label>العنوان بالإنجليزية<input type="text" name="title_en" value="{{ lesson.title_en }}" dir="ltr" maxlength="200"></label>
+    </div>
+    <label>نص الدرس بالعربية<textarea name="body_ar" rows="6">{{ lesson.body_ar }}</textarea></label>
+    <label>نص الدرس بالإنجليزية<textarea name="body_en" rows="4" dir="ltr">{{ lesson.body_en }}</textarea></label>
+    <label>رابط الفيديو (YouTube أو Vimeo)<input type="url" name="video_url" value="{{ lesson.video_url }}" dir="ltr"></label>
+    <button class="primary" type="submit">حفظ</button>
+  </form>
+  <form method="post" action="/admin/lessons/{{ lesson.id }}/delete" onsubmit="return confirm('حذف الدرس نهائياً؟')">
+    <button class="danger" type="submit">حذف الدرس</button>
+  </form>
+</details>
+{% else %}
+<p class="panel">لا توجد دروس بعد.</p>
+{% endfor %}
+
+<form method="post" action="/admin/learning/{{ kind }}/{{ item_id }}/lessons" class="panel">
+  <h2>درس جديد</h2>
+  <div class="cols">
+    <label>الترتيب<input type="number" name="position" value="{{ next_position }}" min="0"></label>
+    <label>العنوان بالعربية<input type="text" name="title_ar" required maxlength="200"></label>
+    <label>العنوان بالإنجليزية<input type="text" name="title_en" dir="ltr" maxlength="200"></label>
+  </div>
+  <label>نص الدرس بالعربية<textarea name="body_ar" rows="5"></textarea></label>
+  <label>رابط الفيديو (YouTube أو Vimeo)<input type="url" name="video_url" dir="ltr"></label>
+  <button class="primary" type="submit">إضافة الدرس</button>
+</form>
+
+<h2>الاختبارات والواجبات</h2>
+{% for task in tasks %}
+<details class="panel">
+  <summary><b>{{ task.title }}</b> <span class="badge">{% if task.is_quiz %}اختبار{% else %}واجب{% endif %}</span> <span class="badge">النجاح من {{ task.pass_mark }}%</span></summary>
+  <pre class="quiz-text">{{ task.body }}</pre>
+  <form method="post" action="/admin/tasks/{{ task.id }}/delete" onsubmit="return confirm('حذف نهائي؟')">
+    <button class="danger" type="submit">حذف</button>
+  </form>
+</details>
+{% else %}
+<p class="panel">لا توجد اختبارات بعد.</p>
+{% endfor %}
+
+<form method="post" action="/admin/learning/{{ kind }}/{{ item_id }}/tasks" class="panel">
+  <h2>اختبار أو واجب جديد</h2>
+  <div class="cols">
+    <label>النوع
+      <select name="style">
+        <option value="quiz">اختبار (تصحيح تلقائي)</option>
+        <option value="assignment">واجب (يصححه المدرب)</option>
+      </select>
+    </label>
+    <label>العنوان<input type="text" name="title" required maxlength="200"></label>
+    <label>درجة النجاح %<input type="number" name="pass_mark" value="60" min="0" max="100" required></label>
+  </div>
+  <label>الأسئلة أو نص الواجب<textarea name="body" rows="8" required></textarea></label>
+  <p class="hint">طريقة كتابة الاختبار: السؤال في سطر، ثم كل إجابة في سطر يبدأ بـ - والإجابة الصحيحة تبدأ بـ *. اترك سطراً فارغاً بين كل سؤالين.</p>
+  <button class="primary" type="submit">إضافة</button>
+</form>
+{% endblock content %}

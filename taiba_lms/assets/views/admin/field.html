@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>{{ field.name_ar }}</h1>
+  <a class="btn" href="/admin/fields">رجوع</a>
+</div>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/admin/fields/{{ field.id }}" class="panel">
+  <div class="cols">
+    <label>الاسم بالعربية<input type="text" name="name_ar" value="{{ field.name_ar }}" required></label>
+    <label>Name in English<input type="text" name="name_en" value="{{ field.name_en }}" dir="ltr" required></label>
+  </div>
+  <div class="cols">
+    <label>الوصف بالعربية<textarea name="description_ar" rows="6">{{ field.description_ar }}</textarea></label>
+    <label>Description in English<textarea name="description_en" rows="6" dir="ltr">{{ field.description_en }}</textarea></label>
+  </div>
+  <label>الصورة
+    <select name="image">
+      <option value="">بدون صورة</option>
+      {% for image in images %}
+      <option value="{{ image.filename }}" {% if image.filename == field.image %}selected{% endif %}>{{ image.title }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% if field.image %}<img class="preview" src="/media/{{ field.image }}" alt="">{% endif %}
+  <button class="primary" type="submit">حفظ</button>
+</form>
+{% endblock content %}

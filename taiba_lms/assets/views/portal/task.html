@@ -1,0 +1,46 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ title }} · {{ site.name }}{% endblock title %}
+
+{% block robots %}<meta name="robots" content="noindex">{% endblock robots %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    <p><a href="/learn/{{ enrollment_id }}">← {{ course_title }}</a></p>
+  </div>
+</section>
+<div class="wrap narrow">
+  {% if result %}
+  <div class="box">
+    <h2>{{ result }}</h2>
+    {% if feedback %}<p class="prose">{{ feedback }}</p>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if body %}<div class="box"><p class="prose">{{ body }}</p></div>{% endif %}
+
+  {% if open %}
+  <form class="box form" method="post" action="{{ action }}">
+    {% if is_quiz %}
+    {% for question in questions %}
+    <fieldset class="question">
+      <legend>{{ loop.index }}. {{ question.text }}</legend>
+      {% set field = question.name %}
+      {% for option in question.options %}
+      <label class="check"><input type="radio" name="{{ field }}" value="{{ loop.index0 }}" required> {{ option }}</label>
+      {% endfor %}
+    </fieldset>
+    {% endfor %}
+    <button class="button" type="submit">أرسل الإجابات</button>
+    {% else %}
+    <label>إجابتك<textarea name="answer" rows="10" maxlength="20000" required>{{ answer }}</textarea></label>
+    <button class="button" type="submit">أرسل الواجب</button>
+    {% endif %}
+  </form>
+  {% elif answer %}
+  <div class="box"><h2>إجابتك</h2><p class="prose">{{ answer }}</p></div>
+  {% endif %}
+</div>
+{% endblock content %}

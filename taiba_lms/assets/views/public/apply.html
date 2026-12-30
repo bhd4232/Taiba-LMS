@@ -1,0 +1,33 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ labels.heading }} · {{ site.name }}{% endblock title %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ labels.heading }}</h1>
+    {% if subject %}<p>{{ labels.about }}: <strong>{{ subject }}</strong></p>{% endif %}
+  </div>
+</section>
+<div class="wrap narrow">
+  {% if sent %}
+  <div class="box done" role="status">
+    <h2>{{ labels.sent_title }}</h2>
+    <p>{{ labels.sent_text }}</p>
+    <a class="button" href="{{ page.home_url }}">{{ labels.back }}</a>
+  </div>
+  {% else %}
+  <form class="box form" method="post" action="{{ action }}">
+    {% if error %}<p class="note" role="alert">{{ error }}</p>{% endif %}
+    <label>{{ labels.name }}<input type="text" name="name" value="{{ form.name }}" autocomplete="name" required minlength="3" maxlength="120"></label>
+    <label>{{ labels.phone }}<input type="tel" name="phone" value="{{ form.phone }}" autocomplete="tel" dir="ltr" required maxlength="30"></label>
+    <label>{{ labels.email }}<input type="email" name="email" value="{{ form.email }}" autocomplete="email" dir="ltr" maxlength="200"></label>
+    <label>{{ labels.city }}<input type="text" name="city" value="{{ form.city }}" autocomplete="address-level2" maxlength="100"></label>
+    <label>{{ labels.message }}<textarea name="message" rows="4" maxlength="2000">{{ form.message }}</textarea></label>
+    <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="consent" required {% if form.consent %}checked{% endif %}> {{ labels.consent }}</label>
+    <button class="button" type="submit">{{ labels.send }}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock content %}

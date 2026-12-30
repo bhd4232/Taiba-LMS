@@ -1,0 +1,25 @@
+{% for field in fields %}
+<fieldset class="field">
+  <legend>{{ field.label }}</legend>
+  <div class="cols">
+    {% for input in field.inputs %}
+    <label>{% if input.language %}{{ input.language }}{% endif %}
+      {% if field.is_image %}
+      <select name="{{ input.name }}" aria-label="{{ field.label }}">
+        <option value="">بدون صورة</option>
+        {% for image in field.images %}
+        <option value="{{ image.filename }}" {% if image.filename == input.value %}selected{% endif %}>{{ image.title }}</option>
+        {% endfor %}
+      </select>
+      {% if input.value %}<img class="preview" src="/media/{{ input.value }}" alt="">{% endif %}
+      {% elif field.multiline %}
+      <textarea name="{{ input.name }}" dir="{{ input.dir }}" rows="6" aria-label="{{ field.label }} {{ input.language }}">{{ input.value }}</textarea>
+      {% else %}
+      <input type="text" name="{{ input.name }}" dir="{{ input.dir }}" value="{{ input.value }}" aria-label="{{ field.label }} {{ input.language }}">
+      {% endif %}
+    </label>
+    {% endfor %}
+  </div>
+  {% if field.is_image %}<p class="hint"><a href="/admin/images">رفع صورة جديدة</a></p>{% endif %}
+</fieldset>
+{% endfor %}

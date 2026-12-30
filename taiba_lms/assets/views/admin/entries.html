@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>{{ title }}: {{ site_name }}</h1>
+  <span>
+    <a class="btn primary" href="/admin/lists/{{ key }}/new?site={{ site_key }}">إضافة</a>
+    <a class="btn" href="/admin/pages">رجوع</a>
+  </span>
+</div>
+<div class="panel">
+  <table>
+    <thead><tr><th>الترتيب</th><th>العنوان</th><th>الحالة</th><th></th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.position }}</td>
+        <td>{{ row.title }}</td>
+        <td><span class="badge {% if row.published %}on{% endif %}">{% if row.published %}ظاهر{% else %}مخفي{% endif %}</span></td>
+        <td><a class="btn" href="/admin/lists/{{ key }}/{{ row.id }}/edit?site={{ site_key }}">تعديل</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">لا توجد عناصر بعد.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

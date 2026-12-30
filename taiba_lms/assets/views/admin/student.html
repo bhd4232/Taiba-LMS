@@ -1,0 +1,90 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>{{ name }}</h1>
+  <a class="btn" href="/admin/students">رجوع</a>
+</div>
+<p><span dir="ltr">{{ email }}</span> · <span dir="ltr">{{ phone }}</span> · <a href="/admin/users/{{ account_id }}">تغيير كلمة المرور</a></p>
+
+{% for row in rows %}
+<section class="panel">
+  <h2>{{ row.kind_label }}: {{ row.title }}</h2>
+  <form method="post" action="/admin/enrollments/{{ row.id }}" class="cols">
+    <label>حالة التسجيل
+      <select name="status">
+        {% for status in row.statuses %}<option value="{{ status.key }}"{% if status.selected %} selected{% endif %}>{{ status.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>التقدير<input type="text" name="grade" value="{{ row.grade }}" maxlength="20"></label>
+    <p>الحضور: {% if row.attendance is number %}{{ row.attendance }}%{% else %}لم يُسجّل{% endif %}</p>
+    <p><button class="primary" type="submit">حفظ</button></p>
+  </form>
+
+  <h3>الفواتير</h3>
+  {% for bill in row.bills %}
+  <div class="line">
+    <b dir="ltr">{{ bill.number }}</b>
+    <span>{{ bill.total }} ر.س</span>
+    {% if bill.status == "unpaid" %}
+    <span class="badge">غير مدفوعة</span>
+    <form method="post" action="/admin/invoices/{{ bill.id }}" class="row-actions">
+      <select name="method">
+        <option value="تحويل بنكي">تحويل بنكي</option>
+        <option value="نقداً">نقداً</option>
+        <option value="شبكة">شبكة</option>
+      </select>
+      <button type="submit">تسجيل الدفع</button>
+    </form>
+    <form method="post" action="/admin/invoices/{{ bill.id }}" class="row-actions" onsubmit="return confirm('إلغاء الفاتورة؟')">
+      <input type="hidden" name="method" value="">
+      <button class="danger" type="submit">إلغاء</button>
+    </form>
+    {% elif bill.status == "paid" %}
+    <span class="badge on">مدفوعة {{ bill.paid_on }} ({{ bill.method }})</span>
+    {% else %}
+    <span class="badge">ملغاة</span>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <form method="post" action="/admin/enrollments/{{ row.id }}/invoice" class="cols">
+    <label>المبلغ قبل الضريبة (ر.س)<input type="text" name="amount" inputmode="decimal" dir="ltr" required></label>
+    <label>نسبة الضريبة %<input type="number" name="vat_percent" value="15" min="0" max="100" required></label>
+    <p><button type="submit">إصدار فاتورة</button></p>
+  </form>
+
+  <h3>الشهادة</h3>
+  {% for paper in row.papers %}
+  <div class="line">
+    <a href="/certificate/{{ paper.code }}" dir="ltr">{{ paper.code }}</a>
+    <span>{{ paper.issued_on }}</span>
+    {% if paper.revoked %}
+    <span class="badge">ملغاة</span>
+    {% else %}
+    <form method="post" action="/admin/certificates/{{ paper.id }}/revoke" class="row-actions" onsubmit="return confirm('إلغاء الشهادة؟')">
+      <button class="danger" type="submit">إلغاء الشهادة</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% if row.can_issue %}
+  <form method="post" action="/admin/enrollments/{{ row.id }}/certificate">
+    <button class="primary" type="submit">إصدار الشهادة</button>
+  </form>
+  {% elif not row.completed %}
+  <p class="hint">تصدر الشهادة بعد جعل الحالة «مكتمل».</p>
+  {% endif %}
+</section>
+{% else %}
+<p class="panel">لا توجد تسجيلات.</p>
+{% endfor %}
+
+<form method="post" action="/admin/students/{{ id }}/enroll" class="panel">
+  <label>تسجيل في برنامج
+    <select name="item" required>
+      {% for choice in choices %}<option value="{{ choice.value }}">{{ choice.label }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit">تسجيل</button>
+</form>
+{% endblock content %}

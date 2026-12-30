@@ -1,0 +1,108 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap {% if image %}hero-split{% endif %}">
+    <div>
+      {% if kicker %}<span class="kicker">{{ kicker }}</span>{% endif %}
+      <h1>{{ title }}</h1>
+      <p>{{ text }}</p>
+      <div class="hero-actions">
+        <a class="button" href="{{ apply_url }}">{{ labels.apply }}</a>
+        {% if diplomas | length > 0 %}<a class="button ghost" href="{{ diplomas_url }}">{{ labels.browse_diplomas }}</a>{% endif %}
+      </div>
+    </div>
+    {% if image %}<img class="hero-image" src="{{ image }}" alt="">{% endif %}
+    {% if numbers | length > 0 %}
+    <dl class="stats">
+      {% for item in numbers %}<div><dt>{{ item.title }}</dt><dd>{{ item.number }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+  </div>
+</section>
+
+{% if diplomas | length > 0 %}
+<section class="band">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ labels.diplomas }}</h2><a href="{{ diplomas_url }}">{{ labels.all }}</a></div>
+    <div class="grid">
+      {% for diploma in diplomas %}
+      <a class="tile" href="{{ diploma.url }}">
+        {% if diploma.image %}<img class="thumb" src="{{ diploma.image }}" alt="" loading="lazy">{% else %}<span class="thumb tone-{{ diploma.tone }}"></span>{% endif %}
+        <span class="tile-body">
+          {% if diploma.note %}<span class="tile-note">{{ diploma.note }}</span>{% endif %}
+          <strong>{{ diploma.title }}</strong>
+          <span class="tile-text">{{ diploma.summary }}</span>
+          <span class="tile-foot"><span></span><em>{{ page.details_label }}</em></span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if fields | length > 0 %}
+<section class="band alt">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ labels.fields }}</h2><a href="{{ fields_url }}">{{ labels.all }}</a></div>
+    <div class="chips">
+      {% for field in fields %}<a href="{{ field.url }}">{{ field.name }} <span>{{ field.count }}</span></a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if courses | length > 0 %}
+<section class="band">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ labels.courses }}</h2><a href="{{ courses_url }}">{{ labels.all }}</a></div>
+    <div class="grid">
+      {% for course in courses %}
+      <a class="tile" href="{{ course.url }}">
+        <span class="thumb tone-{{ course.tone }}"></span>
+        <span class="tile-body">
+          <span class="tile-field">{{ course.field_name }}</span>
+          <strong>{{ course.title }}</strong>
+          <span class="tile-foot"><span>{{ course.duration }}</span><em>{{ page.details_label }}</em></span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials | length > 0 %}
+<section class="band alt">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ labels.testimonials }}</h2></div>
+    <div class="grid">
+      {% for item in testimonials %}
+      <figure class="box quote">
+        <blockquote class="prose">{{ item.text }}</blockquote>
+        <figcaption><strong>{{ item.title }}</strong>{% if item.subtitle %} · {{ item.subtitle }}{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if branches | length > 0 %}
+<section class="band">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ labels.branches }}</h2><a href="{{ branches_url }}">{{ labels.all }}</a></div>
+    <div class="grid">
+      {% for item in branches %}
+      <div class="box">
+        <h3>{{ item.title }}</h3>
+        {% if item.subtitle %}<p>{{ item.subtitle }}</p>{% endif %}
+        {% if item.phone %}<a href="tel:{{ item.phone }}" dir="ltr">{{ item.phone }}</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock content %}

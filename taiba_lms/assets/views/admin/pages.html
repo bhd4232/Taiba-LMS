@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>الصفحات والإعدادات</h1>
+</div>
+{% for site in sites %}
+<div class="panel">
+  <h2>{{ site.name }}</h2>
+  <h3>نصوص الصفحات</h3>
+  <table>
+    <tbody>
+      {% for section in site.sections %}
+      <tr>
+        <td>{{ section.title }}</td>
+        <td><a class="btn" href="/admin/pages/{{ section.key }}?site={{ site.key }}">تعديل</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h3>القوائم</h3>
+  <table>
+    <tbody>
+      {% for list in site.lists %}
+      <tr>
+        <td>{{ list.title }}</td>
+        <td><a class="btn" href="/admin/lists/{{ list.key }}?site={{ site.key }}">إدارة</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="panel">هذه الصفحة لمدير الموقع فقط.</div>
+{% endfor %}
+{% endblock content %}

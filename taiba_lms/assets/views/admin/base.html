@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}لوحة التحكم{% endblock title %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  {% block bar %}
+  <header class="bar">
+    <nav>
+      <a href="/admin">الرئيسية</a>
+      <a href="/admin/courses">الدورات</a>
+      <a href="/admin/diplomas">الدبلومات</a>
+      <a href="/admin/applications">الطلبات</a>
+      <a href="/admin/students">الطلاب</a>
+      <a href="/admin/learning">المحتوى التعليمي</a>
+      <a href="/admin/teaching">المدربون</a>
+      <a href="/admin/fields">المجالات</a>
+      <a href="/admin/images">الصور</a>
+      <a href="/admin/pages">الصفحات والإعدادات</a>
+      <a href="/admin/users">المستخدمون</a>
+      <a href="/admin/activity">السجل</a>
+      <a href="/admin/trash">السلة</a>
+      <a href="/admin/help">الدليل</a>
+    </nav>
+    <form method="post" action="/admin/logout">
+      <span>{{ user_name }}</span>
+      <button type="submit">خروج</button>
+    </form>
+  </header>
+  {% endblock bar %}
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+</body>
+</html>

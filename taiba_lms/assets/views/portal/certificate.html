@@ -1,0 +1,21 @@
+{% extends "public/base.html" %}
+
+{% block title %}شهادة {{ proof.student_name }} · {{ site.name }}{% endblock title %}
+
+{% block robots %}<meta name="robots" content="noindex">{% endblock robots %}
+
+{% block content %}
+<div class="wrap page-body">
+  <article class="certificate">
+    {% if site.logo %}<img src="{{ site.logo }}" alt="{{ site.name }}">{% else %}<strong>{{ site.name }}</strong>{% endif %}
+    <h1>شهادة إتمام</h1>
+    <p>يشهد {{ site.name }} بأن</p>
+    <p class="certificate-name">{{ proof.student_name }}</p>
+    <p>قد أتمّ بنجاح</p>
+    <p class="certificate-item">{{ proof.item_title }}</p>
+    <p class="meta">تاريخ الإصدار: {{ proof.issued_on }}</p>
+    <p class="meta">للتحقق: صفحة «التحقق من الشهادة» في موقع المعهد — الرمز <b dir="ltr">{{ proof.code }}</b></p>
+  </article>
+  <p class="meta no-print">للحفظ بصيغة PDF استخدم أمر الطباعة في المتصفح.</p>
+</div>
+{% endblock content %}

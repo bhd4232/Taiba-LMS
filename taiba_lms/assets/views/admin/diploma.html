@@ -1,0 +1,114 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<h1>{% if diploma_id %}تعديل الدبلوم{% else %}دبلوم جديد{% endif %}</h1>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+
+<form id="course-form" method="post" action="{{ action }}">
+  <div class="panel">
+    <div class="cols">
+      <label>الصورة
+        <select name="image">
+          <option value="">بدون صورة</option>
+          {% for image in images %}
+          <option value="{{ image.filename }}" {% if image.filename == form.image %}selected{% endif %}>{{ image.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>الترتيب
+        <input type="number" name="position" min="0" value="{{ form.position }}">
+      </label>
+    </div>
+    {% if form.image %}<img class="preview" src="/media/{{ form.image }}" alt="">{% endif %}
+    <label class="inline"><input type="checkbox" name="accredited" {% if form.accredited %}checked{% endif %}> معتمد</label>
+    <label class="inline"><input type="checkbox" name="featured" {% if form.featured %}checked{% endif %}> يظهر في الصفحة الرئيسية</label>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="ar">العربية</button>
+    <button type="button" role="tab" data-tab="en">English</button>
+  </div>
+
+  {% for pane in panes %}
+  <div class="panel" data-lang="{{ pane.code }}" dir="{{ pane.dir }}">
+    <label>{{ pane.title_label }}<input type="text" name="title_{{ pane.code }}" value="{{ pane.title }}" {% if pane.code == "ar" %}required{% endif %}></label>
+    <label>{{ pane.slug_label }}<input type="text" name="slug_{{ pane.code }}" value="{{ pane.slug }}"></label>
+    {% for part in pane.parts %}
+    <label>{{ part.label }}<textarea name="{{ part.name }}">{{ part.value }}</textarea></label>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  <div class="panel">
+    <div class="head">
+      <h2>الفصول الدراسية (اختياري)</h2>
+      <button type="button" id="add-module">إضافة فصل</button>
+    </div>
+    <div id="modules">
+      {% for card in cards %}
+      <div class="module">
+        <div class="module-tools">
+          <button type="button" data-action="up" title="أعلى">↑</button>
+          <button type="button" data-action="down" title="أسفل">↓</button>
+          <button type="button" data-action="remove" class="danger">حذف</button>
+        </div>
+        <div data-lang="ar">
+          <label>اسم الفصل<input type="text" name="semester_title_ar" value="{{ card.title_ar }}"></label>
+          <label>المقررات (كل مقرر في سطر)<textarea name="semester_subjects_ar">{{ card.subjects_ar }}</textarea></label>
+        </div>
+        <div data-lang="en" dir="ltr">
+          <label>Semester name<input type="text" name="semester_title_en" value="{{ card.title_en }}"></label>
+          <label>Subjects (one per line)<textarea name="semester_subjects_en">{{ card.subjects_en }}</textarea></label>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <button type="submit" class="primary">حفظ</button>
+  <a class="btn" href="/admin/diplomas">رجوع</a>
+</form>
+
+<template id="module-template">
+  <div class="module">
+    <div class="module-tools">
+      <button type="button" data-action="up" title="أعلى">↑</button>
+      <button type="button" data-action="down" title="أسفل">↓</button>
+      <button type="button" data-action="remove" class="danger">حذف</button>
+    </div>
+    <div data-lang="ar">
+      <label>اسم الفصل<input type="text" name="semester_title_ar"></label>
+      <label>المقررات (كل مقرر في سطر)<textarea name="semester_subjects_ar"></textarea></label>
+    </div>
+    <div data-lang="en" dir="ltr">
+      <label>Semester name<input type="text" name="semester_title_en"></label>
+      <label>Subjects (one per line)<textarea name="semester_subjects_en"></textarea></label>
+    </div>
+  </div>
+</template>
+
+{% if diploma_id %}
+<div class="panel" style="margin-top:16px">
+  <h2>النشر</h2>
+  {% for row in publish %}
+  <div class="publish-row">
+    <span>{{ row.site_name }} <span class="badge {% if row.published %}on{% endif %}">{% if row.published %}منشور{% else %}غير منشور{% endif %}</span></span>
+    {% if row.can_publish %}
+    <form method="post" action="/admin/diplomas/{{ diploma_id }}/publish">
+      <input type="hidden" name="site_id" value="{{ row.site_id }}">
+      <input type="hidden" name="published" value="{% if row.published %}false{% else %}true{% endif %}">
+      <button type="submit">{% if row.published %}إلغاء النشر{% else %}نشر{% endif %}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% if can_delete %}
+<form method="post" action="/admin/diplomas/{{ diploma_id }}/delete" onsubmit="return confirm('حذف الدبلوم؟ يمكن استرجاعه من سلة المحذوفات.')">
+  <button type="submit" class="danger">حذف الدبلوم</button>
+</form>
+{% endif %}
+{% endif %}
+
+<script src="/static/js/course-form.js"></script>
+{% endblock content %}

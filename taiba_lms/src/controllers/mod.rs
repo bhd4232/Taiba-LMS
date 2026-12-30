@@ -1,0 +1,14 @@
+pub mod admin;
+pub mod applications;
+pub mod diplomas;
+pub mod fields;
+pub mod images;
+pub mod lists;
+pub mod overview;
+pub mod pages;
+pub mod portal;
+pub mod public;
+pub mod seo;
+pub mod site_pages;
+pub mod staff;
+pub mod teaching;

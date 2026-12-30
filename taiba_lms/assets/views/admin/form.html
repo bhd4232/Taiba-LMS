@@ -1,0 +1,122 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<h1>{% if course_id %}تعديل الدورة{% else %}دورة جديدة{% endif %}</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form id="course-form" method="post" action="{{ action }}">
+  <div class="panel">
+    <div class="cols">
+      <label>المجال
+        <select name="field_id" required>
+          {% for field in fields %}
+          <option value="{{ field.id }}" {% if field.id == form.field_id %}selected{% endif %}>{{ field.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>عدد الساعات
+        <input type="number" name="duration_hours" min="0" value="{{ form.duration_hours }}">
+      </label>
+      <label>عدد الأيام
+        <input type="number" name="duration_days" min="0" value="{{ form.duration_days }}">
+      </label>
+    </div>
+    <label class="inline"><input type="checkbox" name="mode_online" {% if form.mode_online %}checked{% endif %}> أون لاين</label>
+    <label class="inline"><input type="checkbox" name="mode_onsite" {% if form.mode_onsite %}checked{% endif %}> مقر المعهد</label>
+    <label class="inline"><input type="checkbox" name="featured" {% if form.featured %}checked{% endif %}> يظهر في الصفحة الرئيسية</label>
+    <label>رابط التسجيل
+      <input type="url" name="source_url" value="{{ form.source_url }}" dir="ltr">
+    </label>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="ar">العربية</button>
+    <button type="button" role="tab" data-tab="en">English</button>
+  </div>
+
+  <div class="panel" data-lang="ar">
+    <label>عنوان الدورة<input type="text" name="title_ar" value="{{ form.title_ar }}" required></label>
+    <label>الرابط المختصر (اتركه فارغاً لإنشائه تلقائياً)<input type="text" name="slug_ar" value="{{ form.slug_ar }}"></label>
+    <label>نبذة<textarea name="intro_ar">{{ form.intro_ar }}</textarea></label>
+    <label>الأهداف (كل هدف في سطر)<textarea name="objectives_ar">{{ form.objectives_ar }}</textarea></label>
+  </div>
+  <div class="panel" data-lang="en" dir="ltr">
+    <label>Course title<input type="text" name="title_en" value="{{ form.title_en }}"></label>
+    <label>Slug (leave empty to generate)<input type="text" name="slug_en" value="{{ form.slug_en }}"></label>
+    <label>Introduction<textarea name="intro_en">{{ form.intro_en }}</textarea></label>
+    <label>Objectives (one per line)<textarea name="objectives_en">{{ form.objectives_en }}</textarea></label>
+  </div>
+
+  <div class="panel">
+    <div class="head">
+      <h2>محاور الدورة</h2>
+      <button type="button" id="add-module">إضافة محور</button>
+    </div>
+    <div id="modules">
+      {% for module in form.modules %}
+      <div class="module">
+        <div class="module-tools">
+          <button type="button" data-action="up" title="أعلى">↑</button>
+          <button type="button" data-action="down" title="أسفل">↓</button>
+          <button type="button" data-action="remove" class="danger">حذف</button>
+        </div>
+        <div data-lang="ar">
+          <label>عنوان المحور<input type="text" name="module_title_ar" value="{{ module.title_ar }}"></label>
+          <label>التفاصيل (كل نقطة في سطر)<textarea name="module_description_ar">{{ module.description_ar }}</textarea></label>
+        </div>
+        <div data-lang="en" dir="ltr">
+          <label>Module title<input type="text" name="module_title_en" value="{{ module.title_en }}"></label>
+          <label>Details (one per line)<textarea name="module_description_en">{{ module.description_en }}</textarea></label>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <button type="submit" class="primary">حفظ</button>
+  <a class="btn" href="/admin/courses">رجوع</a>
+</form>
+
+<template id="module-template">
+  <div class="module">
+    <div class="module-tools">
+      <button type="button" data-action="up" title="أعلى">↑</button>
+      <button type="button" data-action="down" title="أسفل">↓</button>
+      <button type="button" data-action="remove" class="danger">حذف</button>
+    </div>
+    <div data-lang="ar">
+      <label>عنوان المحور<input type="text" name="module_title_ar"></label>
+      <label>التفاصيل (كل نقطة في سطر)<textarea name="module_description_ar"></textarea></label>
+    </div>
+    <div data-lang="en" dir="ltr">
+      <label>Module title<input type="text" name="module_title_en"></label>
+      <label>Details (one per line)<textarea name="module_description_en"></textarea></label>
+    </div>
+  </div>
+</template>
+
+{% if course_id %}
+<div class="panel" style="margin-top:16px">
+  <h2>النشر</h2>
+  {% for row in publish %}
+  <div class="publish-row">
+    <span>{{ row.site_name }} <span class="badge {% if row.published %}on{% endif %}">{% if row.published %}منشورة{% else %}غير منشورة{% endif %}</span></span>
+    {% if row.can_publish %}
+    <form method="post" action="/admin/courses/{{ course_id }}/publish">
+      <input type="hidden" name="site_id" value="{{ row.site_id }}">
+      <input type="hidden" name="published" value="{% if row.published %}false{% else %}true{% endif %}">
+      <button type="submit">{% if row.published %}إلغاء النشر{% else %}نشر{% endif %}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% if can_delete %}
+<form method="post" action="/admin/courses/{{ course_id }}/delete" onsubmit="return confirm('حذف الدورة؟ يمكن استرجاعها من سلة المحذوفات.')">
+  <button type="submit" class="danger">حذف الدورة</button>
+</form>
+{% endif %}
+{% endif %}
+
+<script src="/static/js/course-form.js"></script>
+{% endblock content %}

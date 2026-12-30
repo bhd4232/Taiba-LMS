@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>{{ title }}</h1>
+  <a class="btn" href="{{ back_url }}">رجوع</a>
+</div>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="{{ action }}" class="panel">
+  {% include "admin/_fields.html" %}
+  <div class="cols">
+    <label>الترتيب<input type="number" name="position" min="0" value="{{ position }}"></label>
+    <label class="inline"><input type="checkbox" name="published" {% if published %}checked{% endif %}> يظهر في الموقع</label>
+  </div>
+  <button class="primary" type="submit">حفظ</button>
+</form>
+{% if delete_url %}
+<form method="post" action="{{ delete_url }}" onsubmit="return confirm('حذف العنصر؟ يمكن استرجاعه من سلة المحذوفات.')">
+  <button type="submit" class="danger">حذف</button>
+</form>
+{% endif %}
+{% endblock content %}

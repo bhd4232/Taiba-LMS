@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head">
+  <h1>{% if is_new %}مستخدم جديد{% else %}{{ name }}{% endif %}</h1>
+  <a class="btn" href="/admin/users">رجوع</a>
+</div>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="{{ action }}" class="panel" autocomplete="off">
+  <label>الاسم<input type="text" name="name" value="{{ name }}" required></label>
+  {% if is_new %}
+  <label>البريد الإلكتروني<input type="email" name="email" value="{{ email }}" dir="ltr" required></label>
+  {% else %}
+  <p dir="ltr">{{ email }}</p>
+  {% endif %}
+  {% if can_set_password %}
+  <label>{% if is_new %}كلمة المرور (12 حرفاً على الأقل){% else %}كلمة مرور جديدة (اتركها فارغة إن لم ترد تغييرها){% endif %}
+    <input type="password" name="password" minlength="12" autocomplete="new-password" dir="ltr" {% if is_new %}required{% endif %}>
+  </label>
+  {% endif %}
+  <p class="hint">حساب المدرب لا يحتاج صلاحية: اترك الخيارات «لا شيء» ثم عيّنه من «المدربون».</p>
+  {% for role in roles %}
+  <label>الصلاحية على {{ role.site_name }}
+    <select name="{{ role.name }}">
+      <option value="">لا شيء</option>
+      <option value="editor" {% if role.editor %}selected{% endif %}>محرر</option>
+      <option value="admin" {% if role.admin %}selected{% endif %}>مدير</option>
+    </select>
+  </label>
+  {% endfor %}
+  <button class="primary" type="submit">حفظ</button>
+</form>
+{% endblock content %}

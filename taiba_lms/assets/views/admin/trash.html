@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="head"><h1>سلة المحذوفات</h1></div>
+<div class="panel">
+  <table>
+    <thead><tr><th>النوع</th><th>العنوان</th><th>حذفه</th><th>الوقت</th><th></th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.kind }}</td>
+        <td>{{ row.title }}</td>
+        <td>{{ row.deleted_by }}</td>
+        <td>{{ row.date }}</td>
+        <td class="row-actions">
+          <form method="post" action="/admin/trash/{{ row.id }}/restore"><button type="submit">استرجاع</button></form>
+          <form method="post" action="/admin/trash/{{ row.id }}/delete" onsubmit="return confirm('حذف نهائي لا يمكن التراجع عنه. متابعة؟')"><button type="submit" class="danger">حذف نهائي</button></form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">السلة فارغة.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="hint">العنصر المسترجَع يعود غير منشور، فانشره من صفحته.</p>
+{% endblock content %}

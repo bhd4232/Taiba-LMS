@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+
+{% block title %}صفوفي{% endblock title %}
+
+{% block bar %}
+<header class="bar">
+  <nav><a href="/instructor">صفوفي</a></nav>
+  <form method="post" action="/admin/logout">
+    <span>{{ user_name }}</span>
+    <button type="submit">خروج</button>
+  </form>
+</header>
+{% endblock bar %}
+
+{% block content %}
+<h1>صفوفي</h1>
+{% for class in classes %}
+<p class="panel"><a href="/instructor/{{ class.id }}">{{ class.title }}</a></p>
+{% else %}
+<p class="panel">لم يُسند إليك أي برنامج بعد.</p>
+{% endfor %}
+{% endblock content %}
